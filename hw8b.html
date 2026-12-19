@@ -1,73 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Homework 8b | MEDPL150</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+    <title>The Old Village House | Interactive Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            background-color: #050507;
+            color: #ffffff;
+            font-family: "Space Grotesk", Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 48px 24px;
+        }
+
+        .container {
+            max-width: 820px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: clamp(36px, 6vw, 56px);
+            font-weight: 700;
+            margin-bottom: 28px;
+            letter-spacing: 0.5px;
+        }
+
+        .story-text p {
+            font-size: clamp(19px, 2.4vw, 23px);
+            line-height: 1.75;
+            color: #e6e8ec;
+            margin-bottom: 20px;
+        }
+
+        .scene-image {
+            width: 100%;
+            max-width: 580px;
+            height: auto;
+            border-radius: 6px;
+            margin: 32px auto;
+            display: block;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .prompt-heading {
+            font-size: clamp(24px, 3.8vw, 34px);
+            font-weight: 700;
+            color: #60a5fa;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            margin: 34px 0 24px;
+            text-shadow: 0 0 12px rgba(37, 99, 235, 0.9), 0 0 28px rgba(59, 130, 246, 0.65);
+        }
+
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .choice-btn {
+            background: none;
+            border: none;
+            color: #7b61ff;
+            font-size: clamp(19px, 2.3vw, 23px);
+            text-decoration: underline;
+            cursor: pointer;
+            font-family: inherit;
+            transition: color 0.2s, text-shadow 0.2s;
+        }
+
+        .choice-btn:hover {
+            color: #60a5fa;
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
+        }
+
+        .start-btn {
+            background: none;
+            border: none;
+            color: #60a5fa;
+            font-size: clamp(28px, 4.2vw, 38px);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            text-decoration: underline;
+            cursor: pointer;
+            margin: 22px 0 26px;
+            text-shadow: 0 0 14px rgba(37, 99, 235, 0.95), 0 0 32px rgba(59, 130, 246, 0.7);
+            transition: color 0.2s;
+        }
+
+        .start-btn:hover {
+            color: #93c5fd;
+        }
+
+        .nav-links {
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .back-link {
+            background: none;
+            border: none;
+            color: #6c4ab6;
+            font-size: 17px;
+            text-decoration: underline;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .back-link:hover {
+            color: #60a5fa;
+        }
+
+        .ending-badge {
+            display: inline-block;
+            font-size: 14px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #EDC65A;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
 <body>
 
-    <!-- HEADER -->
-    <header>
-        <nav class="navbar">
-            <a href="index.html" class="logo">MEDPL150</a>
-            <a href="index.html" class="nav-link">BACK TO PROJECTS</a>
-        </nav>
-    </header>
-
-    <!-- PROJECT INTRODUCTION -->
-    <section class="project-hero">
-        <div class="project-hero-text">
-            <p class="small-heading">DIGITAL MEDIA PORTFOLIO / 2026</p>
-            <p class="project-number">HOMEWORK 08B</p>
-            <h1>Interactive Story Assignment, Part 2</h1>
-        </div>
-    </section>
-
-    <!-- PROJECT CONTENT -->
-    <main class="project-content">
-
-        <p class="section-label">INTERACTIVE STORY / 2026</p>
-
-        <section class="project-description" id="story-container"></section>
-
-        <!-- PROJECT DETAILS -->
-        <section class="project-details">
-            <div>
-                <h3>COURSE</h3>
-                <p>MEDPL150 / Intro to Digital Media</p>
-            </div>
-
-            <div>
-                <h3>SOFTWARE</h3>
-                <p>HTML / CSS / JavaScript</p>
-            </div>
-
-            <div>
-                <h3>PROJECT</h3>
-                <p>Homework 08B / Interactive Story Part 2</p>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer>
-        <p>MEDPL150 / DIGITAL MEDIA PORTFOLIO / 2026</p>
-    </footer>
+    <div class="container" id="game"></div>
 
     <script>
         const scenes = {
-            start: {
-                heading: "Start: The Old Village House",
-                paragraphs: [
-                    "You recently moved into an old, isolated village house. In the middle of the night, you wake up to a strange noise outside."
+            intro: {
+                title: "The Old Village House",
+                text: [
+                    "It's past midnight. You recently moved into an old, isolated house in a quiet village, hoping to start a new life away from the city.",
+                    "Suddenly, a strange noise echoes from outside. Footsteps crunch across the gravel. Someone is walking around the house.",
+                    "You have a choice. Check what is happening, or find a way to stay safe."
                 ],
                 image: "old house.jpg",
                 alt: "Old isolated village house at night",
+                isIntro: true,
+                choices: [
+                    { label: "START GAME", next: "start" }
+                ]
+            },
+
+            start: {
+                title: "The Old Village House",
+                text: [
+                    "You wake up in the middle of the night to the sound of a branch snapping—followed by slow, deliberate footsteps right outside your bedroom.",
+                    "The house is completely dark. Through the curtains, you think you see a shadow moving past the yard."
+                ],
+                image: "window.jpg",
+                alt: "Shadow outside the village house",
+                prompt: "WHAT DO YOU DO?",
                 choices: [
                     { label: "Look out the window", next: "window" },
                     { label: "Go to the kitchen", next: "kitchen" }
@@ -75,12 +178,14 @@
             },
 
             window: {
-                heading: "Look Out the Window",
-                paragraphs: [
-                    "You peek through the curtains and spot a figure circling the yard, trying to find a way inside."
+                title: "The Bedroom Window",
+                text: [
+                    "You pull back the edge of the curtain just enough to peek outside. A figure is standing near the driveway, staring straight up at the house.",
+                    "They have a flashlight—and they are looking for a way inside."
                 ],
                 image: "old house.jpg",
-                alt: "Looking out the bedroom window at night",
+                alt: "View from the bedroom window at night",
+                prompt: "WHAT DO YOU DO?",
                 choices: [
                     { label: "Run out onto the balcony", next: "balcony" },
                     { label: "Hide under the bed", next: "ending_found" }
@@ -88,25 +193,29 @@
             },
 
             balcony: {
-                heading: "Run Out Onto the Balcony",
-                paragraphs: [
-                    "From the balcony, you can slip down into the yard where the killer's car is parked."
+                title: "The Balcony",
+                text: [
+                    "You slip out onto the cold wooden balcony and look down. From here, you can drop quietly to the yard—or creep toward the dark sedan parked down the road.",
+                    "It's the killer's car."
                 ],
                 image: "old house.jpg",
-                alt: "Balcony overlooking the yard",
+                alt: "Dark balcony overlooking the yard",
+                prompt: "WHAT DO YOU DO?",
                 choices: [
                     { label: "Go outside, get into the car and run away", next: "ending_1" },
-                    { label: "Go to the serial killer's car and find evidence pointing to the identity of the serial killer", next: "car_evidence" }
+                    { label: "Go to the serial killer's car and inspect it for evidence", next: "car_evidence" }
                 ]
             },
 
             car_evidence: {
-                heading: "What Do You Do?",
-                paragraphs: [
-                    "You find evidence inside the killer's car pointing to their identity, but the house is quiet and risky."
+                title: "The Killer's Car",
+                text: [
+                    "You quietly open the unlocked door of the car. On the passenger seat lies a folder full of photographs, notes, and a driver's ID—evidence pointing directly to the identity of the serial killer.",
+                    "Back at the house, you hear the front door rattle."
                 ],
                 image: "old house.jpg",
-                alt: "Serial killer's car at night",
+                alt: "Evidence inside the dark car",
+                prompt: "WHAT DO YOU DO?",
                 choices: [
                     { label: "Take the evidence and run away", next: "ending_2" },
                     { label: "Stay and investigate further", next: "ending_3" }
@@ -114,25 +223,29 @@
             },
 
             kitchen: {
-                heading: "Go to the Kitchen",
-                paragraphs: [
-                    "You head downstairs into the dark kitchen. Footsteps still echo outside."
+                title: "The Kitchen",
+                text: [
+                    "You creep downstairs into the silent kitchen. The floorboards creak under your feet. You can still hear someone circling the outside of the house.",
+                    "Your phone sits on the counter beside the basement door."
                 ],
                 image: "old house.jpg",
-                alt: "Dark kitchen inside the house",
+                alt: "Dark kitchen inside the old house",
+                prompt: "WHAT DO YOU DO?",
                 choices: [
                     { label: "Call the police", next: "ending_5_police" },
-                    { label: "Look for another exit", next: "basement_passage" }
+                    { label: "Look for another exit", next: "passage" }
                 ]
             },
 
-            basement_passage: {
-                heading: "Find a Hidden Passage in the Basement",
-                paragraphs: [
-                    "You uncover a hidden passage in the basement leading deeper beneath the house."
+            passage: {
+                title: "The Hidden Passage",
+                text: [
+                    "Behind a loose shelf near the cellar stairs, you discover a narrow hidden passage leading deeper into the basement.",
+                    "Cold air drifts up from the darkness ahead. Above you, heavy footsteps echo across the kitchen floor."
                 ],
                 image: "old house.jpg",
                 alt: "Hidden passage in the basement",
+                prompt: "WHAT DO YOU DO?",
                 choices: [
                     { label: "Go back", next: "ending_4" },
                     { label: "Move forward", next: "ending_5_secret" }
@@ -140,102 +253,142 @@
             },
 
             ending_found: {
-                heading: "You Have Been Found",
-                paragraphs: [
-                    "The killer searches the bedroom and finds you under the bed."
+                endingLabel: "Bad Ending",
+                title: "You Have Been Found",
+                text: [
+                    "You slide under the bed and hold your breath. Moments later, the bedroom door creaks open.",
+                    "A flashlight beam sweeps across the floorboards—and stops directly on you."
                 ],
                 image: "old house.jpg",
-                alt: "Bedroom in the dark",
-                ending: true
+                alt: "Bedroom door opening in the dark",
+                isEnding: true
             },
 
             ending_1: {
-                heading: "Ending 1: You Escape Safely",
-                paragraphs: [
-                    "You reach the car, drive away from the village, and survive the night."
+                endingLabel: "Ending 1",
+                title: "You Escape Safely",
+                text: [
+                    "You drop silently to the ground, sprint for the car, and start the engine. Before the killer can react, you speed down the village road and leave the house far behind.",
+                    "You survived the night."
                 ],
                 image: "old house.jpg",
-                alt: "Escaping down the village road",
-                ending: true
+                alt: "Escaping down the dark village road",
+                isEnding: true
             },
 
             ending_2: {
-                heading: "Ending 2: You Escape With the Evidence",
-                paragraphs: [
-                    "You grab the evidence and escape before the killer returns."
+                endingLabel: "Ending 2",
+                title: "You Escape With the Evidence",
+                text: [
+                    "You grab the folder, run into the night, and don't stop until you reach the nearest town.",
+                    "With the evidence you rescued, the police finally know the killer's true identity."
                 ],
                 image: "old house.jpg",
-                alt: "Escaping with evidence",
-                ending: true
+                alt: "Running away with the evidence",
+                isEnding: true
             },
 
             ending_3: {
-                heading: "Ending 3: The Killer Returns and Catches You",
-                paragraphs: [
-                    "You stay too long investigating. The killer returns and catches you."
+                endingLabel: "Ending 3",
+                title: "Caught by the Killer",
+                text: [
+                    "You stay a few seconds too long digging through the glovebox. Suddenly, the car door is yanked open.",
+                    "The killer returns and catches you before you can escape."
                 ],
                 image: "old house.jpg",
-                alt: "Dark car at night",
-                ending: true
+                alt: "Shadow looming over the car door",
+                isEnding: true
             },
 
             ending_4: {
-                heading: "Ending 4: The Killer Returns and Catches You",
-                paragraphs: [
-                    "You turn back toward the stairs and run straight into the killer."
+                endingLabel: "Ending 4",
+                title: "Caught in the Basement",
+                text: [
+                    "You hesitate and turn back toward the kitchen stairs. As you reach the top step, a shadow blocks the doorway.",
+                    "The killer returns and catches you."
                 ],
                 image: "old house.jpg",
-                alt: "Basement stairs",
-                ending: true
+                alt: "Dark basement stairs",
+                isEnding: true
             },
 
             ending_5_police: {
-                heading: "Ending 5: You Are Rescued — The Police Arrive",
-                paragraphs: [
-                    "Sirens echo through the village as the police arrive and rescue you."
+                endingLabel: "Ending 5",
+                title: "Rescued by the Police",
+                text: [
+                    "You whisper your address into the phone and stay hidden behind the counter. Minutes later, red and blue lights flood the yard.",
+                    "You are rescued. The police arrive just in time."
                 ],
                 image: "old house.jpg",
-                alt: "Police lights outside the house",
-                ending: true
+                alt: "Police lights outside the village house",
+                isEnding: true
             },
 
             ending_5_secret: {
-                heading: "Ending 5: Discover the Killer's Secret Room",
-                paragraphs: [
-                    "You push forward and discover the killer's secret room—and the truth behind the house."
+                endingLabel: "Ending 5 (Secret)",
+                title: "The Killer's Secret Room",
+                text: [
+                    "You press forward through the narrow tunnel until it opens into a hidden room beneath the house.",
+                    "Covered in maps and old clippings, it reveals the truth about the house—and who the killer really is."
                 ],
                 image: "old house.jpg",
                 alt: "Secret room beneath the house",
-                ending: true
+                isEnding: true
             }
         };
 
         function renderScene(key) {
             const scene = scenes[key];
-            const container = document.getElementById("story-container");
+            const container = document.getElementById("game");
 
-            const textHtml = scene.paragraphs.map(p => `<p>${p}</p>`).join("");
+            let html = "";
 
-            const choicesHtml = scene.ending
-                ? `<p><a href="#story-container" onclick="renderScene('start'); return false;" class="nav-link">PLAY AGAIN</a></p>`
-                : scene.choices
-                    .map(c => `<p><a href="#story-container" onclick="renderScene('${c.next}'); return false;" class="nav-link">${c.label}</a></p>`)
-                    .join("");
+            if (scene.endingLabel) {
+                html += `<div class="ending-badge">${scene.endingLabel}</div>`;
+            }
 
-            container.innerHTML = `
-                <h2>${scene.heading}</h2>
-                ${textHtml}
-                <div class="gallery-grid">
-                    <img src="${scene.image}" alt="${scene.alt}">
-                </div>
-                ${choicesHtml}
-            `;
+            html += `<h1>${scene.title}</h1>`;
+            html += `<div class="story-text">`;
+            scene.text.forEach(p => {
+                html += `<p>${p}</p>`;
+            });
+            html += `</div>`;
+
+            if (scene.image) {
+                html += `<img src="${scene.image}" alt="${scene.alt}" class="scene-image">`;
+            }
+
+            if (scene.isIntro) {
+                html += `<button class="start-btn" onclick="renderScene('start')">START GAME</button>`;
+                html += `<div class="nav-links"><a href="index.html" class="back-link">Back to Home</a></div>`;
+            } else if (scene.isEnding) {
+                html += `<div class="prompt-heading">THE END</div>`;
+                html += `<div class="choices">
+                    <button class="choice-btn" onclick="renderScene('start')">Play Again</button>
+                </div>`;
+                html += `<div class="nav-links">
+                    <button class="back-link" onclick="renderScene('intro')">Back to Start</button>
+                    <a href="index.html" class="back-link">Back to Home</a>
+                </div>`;
+            } else {
+                html += `<div class="prompt-heading">${scene.prompt}</div>`;
+                html += `<div class="choices">`;
+                scene.choices.forEach(choice => {
+                    html += `<button class="choice-btn" onclick="renderScene('${choice.next}')">${choice.label}</button>`;
+                });
+                html += `</div>`;
+                html += `<div class="nav-links">
+                    <button class="back-link" onclick="renderScene('intro')">Back to Start</button>
+                </div>`;
+            }
+
+            container.innerHTML = html;
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        renderScene("start");
+        renderScene("intro");
     </script>
 
 </body>
-
 </html>
 
