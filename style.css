@@ -598,4 +598,21 @@ footer p {
     }
 
 }
+/* CENTERED SINGLE IMAGE UNDER DESCRIPTION (HOMEWORK 8A) */
+.single-image {
+    width: 100%;
+    margin: 30px auto 0;
+    display: flex;
+    justify-content: center;
+}
+
+.single-image img {
+    display: block;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+
 
