@@ -29,6 +29,7 @@ header {
 
 .navbar {
     display: flex;
+    
     justify-content: space-between;
     align-items: center;
 }
@@ -614,5 +615,11 @@ footer p {
     margin: 0 auto;
     border-radius: 8px;
 }
+.navbar .logo {
+    margin-left: 40px;
+}
 
+.hero .small-heading {
+    color: #EDC65A;
+}
 
